@@ -1,0 +1,40 @@
+[project]
+name = "goldset"
+version = "0.1.0"
+description = "Self-correcting golden dataset builder: planner + Luna workers + OpenAI Decisions gate on LangGraph"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jmespath>=1.1.0",
+    "langchain>=1.4.7",
+    "langchain-openai>=1.7.2",
+    "langgraph>=1.2.18",
+    "pydantic>=2.14.1",
+    "pyyaml>=6.0.3",
+    "streamlit>=1.66.1",
+    "typer>=0.27.3",
+]
+
+[project.scripts]
+goldset = "goldset.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"

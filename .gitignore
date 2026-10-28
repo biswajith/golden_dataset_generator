@@ -1,0 +1,33 @@
+# Secrets: keep only the template
+.env
+.env.*
+!.env.example
+
+# Run output: golden sets, reports and the model-call cache (can hold source data)
+runs/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.pyright/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit local settings and secrets
+.streamlit/secrets.toml
+
+# Editors, OS, local Claude Code settings
+.claude/
+.vscode/
+.idea/
+*.swp
+.DS_Store
